@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проект: Валидация и Анимация</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>🚀 Домашнее Задание</h1>
+
+    <!-- Задание 1: Валидация Email -->
+    <div class="section">
+        <h2>📧 Задание 1: Валидация Email</h2>
+        <form class="email-form" id="emailForm">
+            <div class="form-group">
+                <label for="emailInput">Введите ваш email:</label>
+                <input
+                        type="email"
+                        id="emailInput"
+                        placeholder="example@domain.com"
+                        autocomplete="email"
+                >
+                <span class="error-message" id="errorMessage">
+                        ❌ Неверный формат email. Пример: user@example.com
+                    </span>
+                <span class="success-message" id="successMessage">
+                        ✅ Email валиден!
+                    </span>
+            </div>
+            <button type="submit">Проверить Email</button>
+        </form>
+    </div>
+
+    <!-- Задание 2: Анимация с рекурсией -->
+    <div class="section">
+        <h2>🎯 Задание 2: Анимация с Рекурсией</h2>
+        <div class="animation-container" id="animationContainer">
+            <div class="moving-block" id="movingBlock">🚗</div>
+        </div>
+        <div class="animation-controls">
+            <button onclick="startAnimation()">▶️ Запустить анимацию</button>
+            <button onclick="resetAnimation()">🔄 Сбросить</button>
+        </div>
+        <div class="status" id="animationStatus">
+            <p><strong>Статус:</strong> Готов к запуску</p>
+            <p><strong>Позиция:</strong> 0px</p>
+        </div>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
