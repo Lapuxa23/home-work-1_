@@ -3,8 +3,7 @@ const emailForm = document.getElementById('emailForm');
 const errorMessage = document.getElementById('errorMessage');
 const successMessage = document.getElementById('successMessage');
 
-
-const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$/;
 
 function validateEmail(email) {
     return emailRegex.test(email);
@@ -50,31 +49,77 @@ const movingBlock = document.getElementById('movingBlock');
 const animationContainer = document.getElementById('animationContainer');
 const animationStatus = document.getElementById('animationStatus');
 
-let currentPosition = 0;
+let currentX = 0;
+let currentY = 0;
 let isAnimating = false;
 let animationId = null;
 
+let direction = 0;
+const directionNames = ['Вправо →', 'Вниз ↓', 'Влево ←', 'Вверх ↑'];
 
-function moveBlock(position) {
-    // Получаем максимально возможную позицию
-    const maxPosition = animationContainer.offsetWidth - movingBlock.offsetWidth;
+function moveBlock(x, y, dir) {
+    const maxX = animationContainer.offsetWidth - movingBlock.offsetWidth;
+    const maxY = animationContainer.offsetHeight - movingBlock.offsetHeight;
+    const step = 2;
 
-    if (position >= maxPosition) {
-        movingBlock.style.left = maxPosition + 'px';
-        isAnimating = false;
-        updateStatus('Завершено! 🎉', maxPosition);
-        return;
+    let newX = x;
+    let newY = y;
+    let newDir = dir;
+
+    switch (dir) {
+        case 0:
+            newX = x + step;
+            if (newX >= maxX) {
+                newX = maxX;
+                newDir = 1;
+            }
+            break;
+
+        case 1:
+            newY = y + step;
+            if (newY >= maxY) {
+                newY = maxY;
+                newDir = 2;
+            }
+            break;
+
+        case 2:
+            newX = x - step;
+            if (newX <= 0) {
+                newX = 0;
+                newDir = 3;
+            }
+            break;
+
+        case 3:
+            newY = y - step;
+            if (newY <= 0) {
+                newY = 0;
+                movingBlock.style.left = '0px';
+                movingBlock.style.top = '0px';
+                isAnimating = false;
+                currentX = 0;
+                currentY = 0;
+                direction = 0;
+                updateAnimationStatus('Завершено! Полный круг пройден 🎉', 0, 0, 0);
+                return;
+            }
+            break;
     }
 
-    movingBlock.style.left = position + 'px';
-    currentPosition = position;
-    updateStatus('Движение...', position);
+    movingBlock.style.left = newX + 'px';
+    movingBlock.style.top = newY + 'px';
+
+    currentX = newX;
+    currentY = newY;
+    direction = newDir;
+
+    updateAnimationStatus('Движение...', newX, newY, newDir);
 
     animationId = setTimeout(() => {
-        moveBlock(position + 2);
+        moveBlock(newX, newY, newDir);
     }, 10);
 }
-
 
 function startAnimation() {
     if (isAnimating) {
@@ -83,43 +128,97 @@ function startAnimation() {
     }
 
     isAnimating = true;
-    updateStatus('Запуск...', currentPosition);
-
+    updateAnimationStatus('Запуск...', currentX, currentY, direction);
 
     setTimeout(() => {
-        moveBlock(currentPosition);
+        moveBlock(currentX, currentY, direction);
     }, 300);
 }
-
-
 
 function resetAnimation() {
     if (animationId) {
         clearTimeout(animationId);
     }
 
-
     isAnimating = false;
-    currentPosition = 0;
+    currentX = 0;
+    currentY = 0;
+    direction = 0;
     movingBlock.style.left = '0px';
-    updateStatus('Готов к запуску', 0);
+    movingBlock.style.top = '0px';
+    updateAnimationStatus('Готов к запуску', 0, 0, 0);
+}
+
+function updateAnimationStatus(status, x, y, dir) {
+    animationStatus.innerHTML = `
+        <p><strong>Статус:</strong> ${status}</p>
+        <p><strong>Позиция:</strong> X: ${Math.round(x)}px, Y: ${Math.round(y)}px</p>
+        <p><strong>Направление:</strong> ${directionNames[dir]}</p>
+    `;
 }
 
 
-function updateStatus(status, position) {
-    animationStatus.innerHTML = `
+const stopwatchDisplay = document.getElementById('stopwatchDisplay');
+const stopwatchStatus = document.getElementById('stopwatchStatus');
+
+let counter = 0;
+let isRunning = false;
+let intervalId = null;
+
+function startStopwatch() {
+    if (isRunning) return;
+
+    isRunning = true;
+    updateStopwatchStatus('Запущен ▶️');
+
+    intervalId = setInterval(() => {
+        counter++;
+        stopwatchDisplay.textContent = counter;
+    }, 1000);
+}
+
+function stopStopwatch() {
+    if (!isRunning) return;
+
+    clearInterval(intervalId);
+    intervalId = null;
+    isRunning = false;
+
+    updateStopwatchStatus('Остановлен ⏸️');
+}
+
+function resetStopwatch() {
+    clearInterval(intervalId);
+    intervalId = null;
+    isRunning = false;
+    counter = 0;
+
+    stopwatchDisplay.textContent = counter;
+    updateStopwatchStatus('Сброшен 🔄');
+}
+
+function updateStopwatchStatus(status) {
+    stopwatchStatus.innerHTML = `
         <p><strong>Статус:</strong> ${status}</p>
-        <p><strong>Позиция:</strong> ${Math.round(position)}px</p>
     `;
 }
 
 
 window.addEventListener('load', () => {
     resetAnimation();
+    stopwatchDisplay.textContent = 0;
+    updateStopwatchStatus('Остановлен');
 });
 
 window.addEventListener('resize', () => {
     if (!isAnimating) {
-        resetAnimation();
+        const maxX = animationContainer.offsetWidth - movingBlock.offsetWidth;
+        const maxY = animationContainer.offsetHeight - movingBlock.offsetHeight;
+
+        if (currentX > maxX) currentX = maxX;
+        if (currentY > maxY) currentY = maxY;
+
+        movingBlock.style.left = currentX + 'px';
+        movingBlock.style.top = currentY + 'px';
     }
 });
