@@ -1,10 +1,23 @@
 {
-  "name": "HW!",
+  "name": "homework-project",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "JavaScript homework project with email validation, animations, stopwatch and API requests",
+  "main": "script.js",
   "scripts": {
+    "start": "live-server --port=8080 --open=index.html",
+    "dev": "live-server",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "private": true
+  "keywords": [
+    "javascript",
+    "homework",
+    "validation",
+    "animation",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
 }

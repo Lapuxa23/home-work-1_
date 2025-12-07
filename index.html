@@ -3,22 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Проект: Валидация, Анимация и Секундомер</title>
+    <title>Проект: Валидация и Анимация</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="container">
     <h1>🚀 Домашнее Задание</h1>
-
-
     <div class="section">
-        <h2>📧 Валидация Email</h2>
+        <h2>📧 Задание 1: Валидация Email</h2>
         <form class="email-form" id="emailForm">
             <div class="form-group">
                 <label for="emailInput">Введите ваш email:</label>
-                <input type="email" id="emailInput" placeholder="example@domain.com">
-                <span class="error-message" id="errorMessage">❌ Неверный формат email.</span>
-                <span class="success-message" id="successMessage">✅ Email валиден!</span>
+                <input
+                        type="email"
+                        id="emailInput"
+                        placeholder="example@domain.com"
+                        autocomplete="email"
+                >
+                <span class="error-message" id="errorMessage">
+                        ❌ Неверный формат email. Пример: user@example.com
+                    </span>
+                <span class="success-message" id="successMessage">
+                        ✅ Email валиден!
+                    </span>
+
+                <div class="section">
+                    <h2>🎭 ДЗ-3 Задание 1: Карточки персонажей</h2>
+                    <button onclick="loadCharacters()" class="btn-load">📥 Загрузить персонажей</button>
+                    <div class="characters-grid" id="charactersGrid"></div>
+                </div>
+
+                <div class="section">
+                    <h2>👤 ДЗ-3 Задание 2: Bio информация</h2>
+                    <button onclick="loadBio()" class="btn-load">📥 Загрузить Bio (в консоль)</button>
+                    <div class="bio-info" id="bioInfo">
+                        <p>Нажмите кнопку выше, чтобы загрузить данные. Информация отобразится в консоли браузера (F12)</p>
+                    </div>
+                </div>
             </div>
             <button type="submit">Проверить Email</button>
         </form>
@@ -26,50 +47,37 @@
 
 
     <div class="section">
-        <h2>🎯 Анимация с рекурсией</h2>
+        <h2>🎯 ДЗ-2 Задание 1: Движение по всему квадрату</h2>
         <div class="animation-container" id="animationContainer">
             <div class="moving-block" id="movingBlock">🚗</div>
         </div>
         <div class="animation-controls">
-            <button onclick="startAnimation()">▶️ Запустить</button>
+            <button onclick="startAnimation()">▶️ Запустить анимацию</button>
             <button onclick="resetAnimation()">🔄 Сбросить</button>
         </div>
         <div class="status" id="animationStatus">
             <p><strong>Статус:</strong> Готов к запуску</p>
             <p><strong>Позиция:</strong> X: 0px, Y: 0px</p>
-        </div>
-    </div>
-
-
-    <div class="section">
-        <h2>⏱️ Секундомер</h2>
-        <div class="stopwatch-display" id="stopwatchDisplay">0</div>
-        <div class="stopwatch-buttons">
-            <button onclick="startStopwatch()">▶️ Start</button>
-            <button onclick="stopStopwatch()">⏸️ Stop</button>
-            <button onclick="resetStopwatch()">🔄 Reset</button>
-        </div>
-        <div class="status" id="stopwatchStatus">
-            <p><strong>Статус:</strong> Остановлен</p>
+            <p><strong>Направление:</strong> Вправо</p>
         </div>
     </div>
 
     <div class="section">
-        <h2>📷 Слайдер</h2>
-        <div class="slider">
-            <div class="slide active">Слайд 1</div>
-            <div class="slide">Слайд 2</div>
-            <div class="slide">Слайд 3</div>
+        <h2>⏱️ ДЗ-2 Задание 2: Секундомер</h2>
+        <div class="stopwatch-container">
+            <div class="stopwatch-display" id="stopwatchDisplay">0</div>
+            <div class="stopwatch-controls">
+                <button class="btn-start" onclick="startStopwatch()">▶️ Start</button>
+                <button class="btn-stop" onclick="stopStopwatch()">⏸️ Stop</button>
+                <button class="btn-reset" onclick="resetStopwatch()">🔄 Reset</button>
+            </div>
+            <div class="stopwatch-status" id="stopwatchStatus">
+                <p><strong>Статус:</strong> Остановлен</p>
+            </div>
         </div>
     </div>
-</div>
 
-<div id="modal" class="modal hidden">
-    <div class="modal-content">
-        <h2>🎉 Привет!</h2>
-        <p>Вы достигли конца страницы или прошло 10 секунд с открытия сайта.</p>
-        <button id="closeModal">Закрыть</button>
-    </div>
+
 </div>
 
 <script src="script.js"></script>
