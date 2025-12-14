@@ -214,6 +214,88 @@ function updateStopwatchStatus(status) {
 
 
 
+const cardDisplay = document.getElementById('cardDisplay');
+const cardNumber = document.getElementById('cardNumber');
+const postsInfo = document.getElementById('postsInfo');
+
+let currentCardId = 1;
+const MAX_CARDS = 200;
+
+function fetchCard(id) {
+    cardDisplay.innerHTML = '<div class="loading">Загрузка...</div>';
+
+    fetch(`https://jsonplaceholder.typicode.com/posts/${id}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP Error! Status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            displayCard(data);
+        })
+        .catch(error => {
+            console.error('Ошибка загрузки карточки:', error);
+            cardDisplay.innerHTML = '<div class="loading" style="color: #ff6b6b;">Ошибка загрузки</div>';
+        });
+}
+
+function displayCard(card) {
+    cardDisplay.innerHTML = `
+        <div class="card-content">
+            <div class="card-title">${card.title}</div>
+            <div class="card-body">${card.body}</div>
+            <div class="card-id">ID: ${card.id} | User ID: ${card.userId}</div>
+        </div>
+    `;
+    cardNumber.textContent = `Card: ${card.id}`;
+}
+
+function nextCard() {
+    currentCardId++;
+    if (currentCardId > MAX_CARDS) {
+        currentCardId = 1;
+    }
+    fetchCard(currentCardId);
+}
+
+function prevCard() {
+    currentCardId--;
+    if (currentCardId < 1) {
+        currentCardId = MAX_CARDS;
+    }
+    fetchCard(currentCardId);
+}
+
+function loadPosts() {
+    postsInfo.innerHTML = '<p style="color: #667eea;">⏳ Загрузка постов...</p>';
+
+    fetch('https://jsonplaceholder.typicode.com/posts')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP Error! Status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(posts => {
+            console.log('=== POSTS DATA ===');
+            console.log('Всего постов:', posts.length);
+            console.log('Все посты:', posts);
+            console.log('');
+            console.log('Первые 5 постов:');
+            posts.slice(0, 5).forEach(post => {
+                console.log(`Post ${post.id}:`, post.title);
+            });
+            console.log('==================');
+
+            postsInfo.innerHTML = `<p style="color: green;">✅ Загружено ${posts.length} постов! Проверьте консоль (F12)</p>`;
+        })
+        .catch(error => {
+            console.error('Ошибка загрузки постов:', error);
+            postsInfo.innerHTML = '<p style="color: red;">❌ Ошибка загрузки постов</p>';
+        });
+}
+
 const somInput = document.getElementById('somInput');
 const usdInput = document.getElementById('usdInput');
 const eurInput = document.getElementById('eurInput');
@@ -315,6 +397,7 @@ function loadBio() {
 window.addEventListener('load', () => {
     resetAnimation();
     updateStopwatchStatus('Остановлен');
+    fetchCard(currentCardId);
 });
 
 window.addEventListener('resize', () => {
