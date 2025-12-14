@@ -214,6 +214,32 @@ function updateStopwatchStatus(status) {
 
 
 
+const somInput = document.getElementById('somInput');
+const usdInput = document.getElementById('usdInput');
+const eurInput = document.getElementById('eurInput');
+
+const USD_TO_SOM = 87.5;
+const EUR_TO_SOM = 95.2;
+const EUR_TO_USD = 1.088;
+
+somInput.addEventListener('input', function() {
+    const somValue = parseFloat(this.value) || 0;
+    usdInput.value = (somValue / USD_TO_SOM).toFixed(2);
+    eurInput.value = (somValue / EUR_TO_SOM).toFixed(2);
+});
+
+usdInput.addEventListener('input', function() {
+    const usdValue = parseFloat(this.value) || 0;
+    somInput.value = (usdValue * USD_TO_SOM).toFixed(2);
+    eurInput.value = (usdValue * EUR_TO_USD).toFixed(2);
+});
+
+eurInput.addEventListener('input', function() {
+    const eurValue = parseFloat(this.value) || 0;
+    somInput.value = (eurValue * EUR_TO_SOM).toFixed(2);
+    usdInput.value = (eurValue / EUR_TO_USD).toFixed(2);
+});
+
 const charactersGrid = document.getElementById('charactersGrid');
 const bioInfo = document.getElementById('bioInfo');
 
